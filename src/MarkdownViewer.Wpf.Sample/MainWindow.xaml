@@ -9,31 +9,52 @@
         Width="1200"
         Height="800">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="5" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <TextBox Grid.Column="0"
-                 AcceptsReturn="True"
-                 AcceptsTab="True"
-                 IsReadOnly="True"
-                 VerticalScrollBarVisibility="Auto"
-                 HorizontalScrollBarVisibility="Auto"
-                 FontFamily="Consolas"
-                 FontSize="13"
-                 TextWrapping="NoWrap"
-                 Text="{Binding MarkdownText, Mode=OneWay}" />
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    Margin="10,5">
+            <TextBlock Text="Theme:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <ComboBox x:Name="ThemeSelector"
+                      Width="120"
+                      SelectedItem="{Binding SelectedThemeKey, Mode=TwoWay}"/>
+        </StackPanel>
 
-        <GridSplitter Grid.Column="1"
-                      HorizontalAlignment="Stretch"
-                      VerticalAlignment="Stretch"
-                      ResizeBehavior="PreviousAndNext"
-                      ResizeDirection="Columns" />
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <markdown:MarkdownView Grid.Column="2"
-                       Markdown="{Binding MarkdownText}"
-                       WordWrap="True" />
+            <TextBox Grid.Column="0"
+                     AcceptsReturn="True"
+                     AcceptsTab="True"
+                     IsReadOnly="True"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     FontFamily="Consolas"
+                     FontSize="13"
+                     TextWrapping="NoWrap"
+                     Text="{Binding MarkdownText, Mode=OneWay}"/>
+
+            <GridSplitter Grid.Column="1"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ResizeBehavior="PreviousAndNext"
+                          ResizeDirection="Columns"/>
+
+            <markdown:MarkdownView Grid.Column="2"
+                                   Markdown="{Binding MarkdownText}"
+                                   ThemeResources="{Binding CurrentThemeResources}"
+                                   HorizontalScrollBarVisibility="Disabled"
+                                   VerticalScrollBarVisibility="Auto"
+                                   WordWrap="True"/>
+        </Grid>
     </Grid>
 </Window>

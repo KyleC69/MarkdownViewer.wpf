@@ -8,6 +8,10 @@
 
 using System.Windows;
 using System.Windows.Controls;
+using System.Reflection;
+using System.Collections;
+using System.IO;
+using System.Resources;
 using System.Windows.Documents;
 
 using MarkdownViewer.Wpf.Controls;
@@ -178,6 +182,30 @@ public sealed class MarkdownEngineTests
 
 
 
+    [StaTheory]
+    [InlineData("themes/defaulttheme.baml")]
+    [InlineData("themes/lighttheme.baml")]
+    [InlineData("themes/darktheme.baml")]
+    public void BuiltInThemeResourceDictionary_IsCompiledIntoAssembly(string expectedResourceName)
+    {
+        Assembly assembly = typeof(MarkdownView).Assembly;
+        string resourceFileName = assembly.GetName().Name + ".g.resources";
+
+        using Stream? resourceStream = assembly.GetManifestResourceStream(resourceFileName);
+        Assert.NotNull(resourceStream);
+
+        using ResourceReader reader = new(resourceStream);
+        IEnumerable<string> resourceNames = reader.Cast<DictionaryEntry>().Select(entry => (string)entry.Key);
+
+        Assert.Contains(resourceNames, name => name.Equals(expectedResourceName, StringComparison.OrdinalIgnoreCase));
+    }
+
+
+
+
+
+
+
 
     [StaTheory]
     [InlineData("# H1\n\n## H2\n\np", 3)]
@@ -307,3 +335,8 @@ public sealed class MarkdownEngineTests
         }
     }
 }
+
+
+
+
+

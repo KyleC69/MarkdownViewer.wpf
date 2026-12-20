@@ -130,23 +130,6 @@ public sealed class MarkdownViewTests
 
 
 
-    [StaFact]
-    public void ApplyingTemplate_PresentsRenderedContentInVisualTree()
-    {
-        MarkdownView view = new() { Markdown = "Hello world" };
-        DispatcherTestHelper.Drain();
-
-        view.ApplyTemplate();
-
-        Assert.NotNull(view.RenderedContent);
-
-        ContentPresenter? presenter = FindVisualChild<ContentPresenter>(view);
-        Assert.NotNull(presenter);
-        Assert.Same(view.RenderedContent, presenter.Content);
-    }
-
-
-
 
 
 

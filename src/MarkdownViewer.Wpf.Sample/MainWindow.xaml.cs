@@ -1,4 +1,4 @@
-﻿// Solution: MarkdownViewer.Wpf
+// Solution: MarkdownViewer.Wpf
 // Project:   MarkdownViewer.WPF.Sample
 // File:         MainWindow.xaml.cs
 // Author: Kyle L. Crowder
@@ -24,6 +24,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 {
     private const string SampleImageToken = "{{SampleImageUri}}";
 
+    private string selectedThemeKey = "Default";
+
 
 
 
@@ -35,6 +37,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         InitializeComponent();
         DataContext = this;
+        ThemeSelector.ItemsSource = new[] { "Default", "Light", "Dark" };
         LoadSampleMarkdown();
     }
 

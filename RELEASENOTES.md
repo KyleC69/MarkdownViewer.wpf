@@ -1,5 +1,11 @@
 ﻿# Release Notes
 
+## 2.1.0 - 2026/12/16
+  - Ship the documented built-in theme dictionaries (`Themes/DefaultTheme.xaml`, `Themes/LightTheme.xaml`, `Themes/DarkTheme.xaml`) compiled into the control assembly (#7)
+  - Add `XmlnsDefinition`/`XmlnsPrefix` attributes so a single XML namespace (`http://schemas.markdownviewer.wpf/xaml`) reaches both `MarkdownView` and all `MarkdownViewer.Wpf.Controls.*` rendered subtypes (#8)
+  - Add regression test that verifies each documented built-in theme resource is compiled into the assembly
+  - Update sample app to demonstrate Default/Light/Dark theme switching with the documented override dictionary
+
 ## 1.0.0 - 2026/05/02
   - Full test suite expansion: added 177 unit tests across all renderers and core components
   - New test coverage: `HeadingRenderer`, `ParagraphRenderer`, `EmphasisInlineRenderer`, `ListItemRenderer`, `BlockQuoteRenderer`, `ThematicBreakRenderer`, `TableRenderer`, `LiteralInlineRenderer`, `CodeInlineRenderer`, `LinkInlineRenderer`, `MarkdownEngine`, `RendererDispatcher`, `MarkdownView`

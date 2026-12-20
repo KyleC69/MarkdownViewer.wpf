@@ -25,9 +25,10 @@
 		<Title>Markdown Viewer Control for WPF</Title>
 		<Copyright>Kyle L. Crowder © 2026</Copyright>
 		<PackageIcon>app-icon.png</PackageIcon>
+		<Version>2.1.0</Version>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 
-		<PackageReleaseNotes>See the GitHub repository for release notes.</PackageReleaseNotes>
+		<PackageReleaseNotes>RELEASENOTES.md</PackageReleaseNotes>
 		<NeutralLanguage>en</NeutralLanguage>
 
 	</PropertyGroup>

@@ -160,3 +160,4 @@ public class MarkdownView : Control
         Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(RefreshContent));
     }
 }
+
